@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "id": "template-round",
+  "name": "Template Round",
+  "version": "0.1.0",
+  "author": "Your Name",
+  "description": "Empty persona template. Replace these values with your own persona metadata.",
+  "tags": [
+    "template"
+  ],
+  "prompt": "prompt.md",
+  "skills": [],
+  "avatar": null,
+  "voice": {
+    "provider": null,
+    "voice_id": null,
+    "language": "en",
+    "speed": 1.0,
+    "pitch": 1.0,
+    "stability": null,
+    "similarity": null,
+    "extra": {}
+  },
+  "style": {
+    "tone": null,
+    "verbosity": "balanced",
+    "formatting": "markdown",
+    "language": null,
+    "temperature": null,
+    "top_p": null,
+    "max_tokens": null,
+    "extra": {}
+  },
+  "metadata": {}
+}

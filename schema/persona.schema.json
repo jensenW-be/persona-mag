@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://personamag.org/schema/v1.0/persona.schema.json",
+  "title": "PersonaMag Persona Manifest",
+  "description": "Schema for persona.json inside a PersonaMag persona pack ('round'). PersonaMag defines only the magazine format, loader, and switcher; users author their own persona rounds.",
+  "type": "object",
+  "required": [
+    "name",
+    "version",
+    "author",
+    "description",
+    "tags"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0",
+      "default": "1.0",
+      "description": "PersonaMag manifest specification version. Defaults to \"1.0\" when omitted."
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9](?:[a-z0-9_-]{0,62}[a-z0-9])?$",
+      "description": "Optional stable lowercase slug identifier used when switching rounds. Derived from name if omitted."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "\\S",
+      "description": "Human-readable display name of the persona round."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-((?:0|[1-9][0-9]*|[0-9]*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9][0-9]*|[0-9]*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$",
+      "description": "Semantic Version (SemVer 2.0.0) of this persona round, e.g. 0.1.0 or 1.2.3-beta.1."
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "\\S",
+      "description": "Creator or maintainer name (optionally with handle or email)."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "\\S",
+      "description": "Concise summary of what this persona round is for."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40,
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+      },
+      "minItems": 0,
+      "maxItems": 32,
+      "uniqueItems": true,
+      "description": "Unique short tags for organizing and filtering rounds."
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "^(?!/)(?!.*\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*//).+$",
+      "default": "prompt.md",
+      "description": "Relative path within the pack to the UTF-8 system prompt file. Defaults to \"prompt.md\"."
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255,
+        "pattern": "^(?!/)(?!.*\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*//).+$"
+      },
+      "maxItems": 64,
+      "uniqueItems": true,
+      "description": "Optional list of relative paths to skill files within the pack. When omitted, non-hidden files under skills/ are auto-discovered."
+    },
+    "avatar": {
+      "type": ["string", "null"],
+      "maxLength": 255,
+      "pattern": "^(?!/)(?!.*\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*//).+\\.(?:[pP][nN][gG]|[jJ][pP][eE]?[gG]|[wW][eE][bB][pP]|[gG][iI][fF]|[sS][vV][gG])$",
+      "description": "Optional relative path to an avatar image (.png, .jpg, .jpeg, .webp, .gif, .svg)."
+    },
+    "voice": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "description": "Optional voice synthesis settings consumed by TTS-capable bots.",
+      "properties": {
+        "provider": {
+          "type": ["string", "null"],
+          "maxLength": 80
+        },
+        "voice_id": {
+          "type": ["string", "null"],
+          "maxLength": 120
+        },
+        "language": {
+          "type": ["string", "null"],
+          "maxLength": 32
+        },
+        "speed": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0,
+          "maximum": 4
+        },
+        "pitch": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0,
+          "maximum": 4
+        },
+        "stability": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "similarity": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Arbitrary provider-specific voice parameters."
+        }
+      }
+    },
+    "style": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "description": "Optional response style and generation hints consumed by LLM bots.",
+      "properties": {
+        "tone": {
+          "type": ["string", "null"],
+          "maxLength": 120
+        },
+        "verbosity": {
+          "type": ["string", "null"],
+          "enum": ["concise", "balanced", "detailed", null]
+        },
+        "formatting": {
+          "type": ["string", "null"],
+          "enum": ["plain", "markdown", "json", "custom", null]
+        },
+        "language": {
+          "type": ["string", "null"],
+          "maxLength": 32
+        },
+        "temperature": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 2
+        },
+        "top_p": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "max_tokens": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "extra": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Arbitrary framework-specific style or sampling hints."
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Optional free-form metadata (e.g. license, homepage, compatible_models)."
+    }
+  }
+}
