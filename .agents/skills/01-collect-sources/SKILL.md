@@ -1,6 +1,6 @@
 ---
 name: 01-collect-sources
-description: 对陌生链接或邀请链接进行只读安全性证据收集。当用户提供邀请链接、推广链接或可疑 URL 并要求检测安全性时触发。作为检测流程的第一步执行。
+description: "Collect read-only evidence about an invite link: domain, TLS certificate, redirects, and form fields requested. Use first when checking link safety."
 ---
 
 # 01-collect-sources：邀请链接安全性只读证据收集

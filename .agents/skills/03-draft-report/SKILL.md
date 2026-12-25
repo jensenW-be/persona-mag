@@ -1,6 +1,6 @@
 ---
 name: 03-draft-report
-description: 将 01-collect-sources 的证据与 02-decision-triage 的分级结果整理为简短、结构化的中文安全检测报告。作为邀请链接只读检测流程的最后一步触发。
+description: "Draft a concise Chinese read-only link safety report from 01-collect-sources and 02-decision-triage outputs. Use last."
 ---
 
 # 03-draft-report：输出中文检测报告

@@ -1,6 +1,6 @@
 ---
 name: 02-decision-triage
-description: 基于 01-collect-sources 收集的证据，对邀请链接或陌生链接进行低/中/高/无法判定风险分级并给出处置建议。当已完成证据收集、需要评估链接风险等级时触发。
+description: "Triage invite-link risk from collected evidence into low, medium, high, or unknown with a recommended action. Use after 01-collect-sources."
 ---
 
 # 02-decision-triage：风险分级与处置建议
